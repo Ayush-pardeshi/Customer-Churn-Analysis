@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path(r"C:\ayush\Customer_Churn_Analysis")
+ROOT = Path(__file__).resolve().parent.parent
 INPUT = ROOT / "Dataset" / "Cleaned" / "telco_churn_cleaned.csv"
 OUT = ROOT / "Reports"
 OUT.mkdir(parents=True, exist_ok=True)

@@ -19,11 +19,5 @@ Thumbs.db
 # Power BI local files and cache
 **/.pbi/
 
-# Power BI backup
-PowerBI_Backup_20261214/
-
 # Generated model binaries
 Models/*.joblib
-
-# Temporary sync helper
-sync_powerbi.py

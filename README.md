@@ -1,4 +1,4 @@
-# Customer Churn Analysis
+# Customer Churn Analysis and Prediction
 
 An end-to-end data analytics project analyzing customer churn in the telecommunications industry using **Python, SQL, Statistical Analysis, Machine Learning, and Power BI**.
 
@@ -9,6 +9,7 @@ The project explores customer behavior, identifies factors associated with churn
 Customer churn occurs when customers discontinue a company's services. Understanding churn patterns can help businesses identify customers who may need additional retention support.
 
 This project analyzes the IBM Telco Customer Churn dataset to:
+
 - Examine customer demographics, service subscriptions, contracts, and billing patterns.
 - Identify factors associated with customer churn.
 - Perform statistical hypothesis testing.
@@ -29,7 +30,7 @@ The dataset contains customer information, service subscriptions, contract detai
 
 **Source:** [IBM Telco Customer Churn Dataset](https://github.com/IBM/telco-customer-churn-on-icp4d/tree/master/data)
 
-The dataset is provided by IBM as sample data. The source repository includes an Apache License 2.0. Refer to the original repository for its license and attribution terms.
+The dataset is sourced from the IBM Telco Customer Churn repository. Check the source repository for applicable dataset license and attribution requirements before redistributing the data.
 
 ## Tools and Technologies
 
@@ -53,7 +54,7 @@ The dataset is provided by IBM as sample data. The source repository includes an
 4. **SQL Analysis:** Used SQL queries to examine churn across contracts, payment methods, internet services, and tenure groups.
 5. **Statistical Analysis:** Applied Chi-square tests and Welch's t-tests to examine relationships between customer characteristics and churn.
 6. **Machine Learning:** Developed Logistic Regression and Random Forest classification models and evaluated their performance.
-7. **Power BI Dashboard:** Created an interactive executive-style dashboard with KPI cards, analytical charts, and dropdown slicers.
+7. **Power BI Dashboard:** Created an interactive dashboard with KPI cards, analytical charts, and dropdown slicers.
 8. **Business Recommendations:** Translated findings into actionable customer retention recommendations.
 
 ## Key Findings
@@ -64,7 +65,7 @@ The dataset is provided by IBM as sample data. The source repository includes an
 - Two-year contract customers had a churn rate of **2.83%**.
 - Electronic check users had a churn rate of **45.29%**.
 - Fiber optic internet customers had a churn rate of **41.89%**.
-- Customers with 0–12 months of tenure had a churn rate of **47.44%**.
+- Customers with 0-12 months of tenure had a churn rate of **47.44%**.
 - Average tenure was **17.98 months** for churned customers and **37.57 months** for retained customers.
 
 These findings highlight customer groups with higher observed churn rates and areas that may deserve further investigation.
@@ -72,6 +73,7 @@ These findings highlight customer groups with higher observed churn rates and ar
 ## Statistical Analysis
 
 The project used:
+
 - Chi-square tests to examine associations between churn and contract type, payment method, and internet service.
 - Welch's independent two-sample t-tests to compare tenure and monthly charges between churned and retained customers.
 - Bonferroni correction to adjust the significance threshold for multiple hypothesis tests.
@@ -93,7 +95,7 @@ Two classification models were developed using an 80:20 stratified train-test sp
 
 - Logistic Regression achieved higher recall and F1-score.
 - Random Forest achieved higher accuracy and precision.
-- Logistic Regression was more suitable when identifying a larger proportion of actual churners was the priority.
+- Logistic Regression may be more suitable when identifying a larger proportion of actual churners is the priority.
 
 The models were evaluated using a classification threshold of 0.50. Their performance represents an experimental evaluation, not a production deployment.
 
@@ -108,6 +110,7 @@ The interactive dashboard presents five KPI cards:
 - Churned Monthly Charges
 
 It also includes four interactive dropdown slicers:
+
 - Contract Type
 - Payment Method
 - Internet Service
@@ -136,88 +139,149 @@ These recommendations are based on observed associations and should be validated
 
 ```text
 Customer_Churn_Analysis/
-│
-├── Dataset/
-│   ├── Telco-Customer-Churn.csv
-│   └── Cleaned/
-│       └── telco_churn_cleaned.csv
-│
-├── SQL/
-│   ├── 01_churn_overview.sql
-│   ├── 02_churn_by_contract.sql
-│   ├── 03_churn_by_payment_method.sql
-│   ├── 04_churn_by_internet_service.sql
-│   └── 05_churn_by_tenure.sql
-│
-├── Python/
-│   ├── 01_inspect_data.py
-│   ├── 02_clean_data.py
-│   ├── 03_eda_analysis.py
-│   ├── 04_statistical_analysis.py
-│   ├── 05_churn_modeling.py
-│   └── ... additional Power BI automation scripts
-│
-├── Models/
-│
-├── Reports/
-│   ├── eda_findings.txt
-│   ├── sql_findings.txt
-│   ├── statistical_test_results.txt
-│   ├── model_comparison.csv
-│   ├── model_evaluation_results.txt
-│   └── final_business_insights.txt
-│
-├── PowerBI/
-│   ├── Customer_Churn_Dashboard.pbip
-│   ├── Customer_Churn_Dashboard.Report/
-│   └── Customer_Churn_Dashboard.SemanticModel/
-│
-├── Screenshots/
-│   └── customer_churn_dashboard.png
-│
-├── Customer_Churn_Analysis.ipynb
-├── requirements.txt
-└── .gitignore
+|
+|-- Dataset/
+|   |-- Telco-Customer-Churn.csv
+|   |-- Cleaned/
+|       |-- telco_churn_cleaned.csv
+|
+|-- SQL/
+|   |-- 01_churn_overview.sql
+|   |-- 02_churn_by_contract.sql
+|   |-- 03_churn_by_payment_method.sql
+|   |-- 04_churn_by_internet_service.sql
+|   |-- 05_churn_by_tenure.sql
+|
+|-- Python/
+|   |-- 01_inspect_data.py
+|   |-- 02_clean_data.py
+|   |-- 03_eda_analysis.py
+|   |-- 04_statistical_analysis.py
+|   |-- 05_churn_modeling.py
+|   |-- 11_additional_business_insights.py
+|
+|-- Reports/
+|   |-- additional_business_insights.txt
+|   |-- churn_by_contract.png
+|   |-- churn_by_payment_method.png
+|   |-- eda_findings.txt
+|   |-- final_business_insights.txt
+|   |-- insight_churn_by_online_security.csv
+|   |-- insight_churn_by_tech_support.csv
+|   |-- insight_churn_by_tenure_group.csv
+|   |-- model_comparison.csv
+|   |-- model_evaluation_results.txt
+|   |-- monthly_charges_by_churn.png
+|   |-- sql_findings.txt
+|   |-- statistical_test_results.txt
+|   |-- tenure_distribution.png
+|
+|
+|-- PowerBI/
+|   |-- Customer_Churn_Dashboard.pbip
+|   |-- Customer_Churn_Dashboard.Report/
+|   |-- Customer_Churn_Dashboard.SemanticModel/
+|
+|-- Screenshots/
+|   |-- customer_churn_dashboard.png
+|
+|-- Customer_Churn_Analysis.ipynb
+|-- requirements.txt
+|-- .gitignore
+|-- README.md
 ```
+
+**Note:** Trained `.joblib` model binaries are generated locally by the modeling script and excluded from Git tracking. They are not included in the repository.
 
 ## How to Run the Project
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd Customer_Churn_Analysis
+git clone https://github.com/Ayush-pardeshi/Customer-Churn-Analysis.git
+cd Customer-Churn-Analysis
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create and Activate a Virtual Environment
 
-```bash
+On Windows:
+
+```cmd
 py -m venv .venv
 .venv\Scripts\activate
 ```
 
 ### 3. Install Dependencies
 
-```bash
-py -m pip install -r requirements.txt
+```cmd
+python -m pip install -r requirements.txt
 ```
 
 ### 4. Run the Jupyter Notebook
 
-```bash
-py -m notebook
+```cmd
+python -m notebook
 ```
 
 Open `Customer_Churn_Analysis.ipynb` in Jupyter Notebook.
 
-### 5. Run SQL Analysis
+### 5. Run Python Analysis Scripts
 
-- Install and configure MySQL Server and MySQL Workbench.
-- Create the `customer_churn_analysis` database.
-- Import the customer dataset into the `customers` table.
-- Execute the SQL scripts in the `SQL` folder.
+Run the scripts from the project root in the following order:
 
-### 6. Open the Power BI Dashboard
+```cmd
+python Python\01_inspect_data.py
+python Python\02_clean_data.py
+python Python\03_eda_analysis.py
+python Python\04_statistical_analysis.py
+python Python\05_churn_modeling.py
+python Python\11_additional_business_insights.py
+```
+
+### 6. Run SQL Analysis
+
+1. Install and configure MySQL Server and MySQL Workbench.
+2. Create the database:
+
+```sql
+CREATE DATABASE customer_churn_analysis;
+USE customer_churn_analysis;
+```
+
+3. Create the `customers` table with the required columns and data types:
+
+```sql
+CREATE TABLE customers (
+    customerID VARCHAR(20) PRIMARY KEY,
+    gender VARCHAR(10),
+    SeniorCitizen TINYINT,
+    Partner VARCHAR(5),
+    Dependents VARCHAR(5),
+    tenure INT,
+    PhoneService VARCHAR(25),
+    MultipleLines VARCHAR(25),
+    InternetService VARCHAR(25),
+    OnlineSecurity VARCHAR(25),
+    OnlineBackup VARCHAR(25),
+    DeviceProtection VARCHAR(25),
+    TechSupport VARCHAR(25),
+    StreamingTV VARCHAR(25),
+    StreamingMovies VARCHAR(25),
+    Contract VARCHAR(25),
+    PaperlessBilling VARCHAR(5),
+    PaymentMethod VARCHAR(30),
+    MonthlyCharges DECIMAL(10,2),
+    TotalCharges DECIMAL(10,2) NULL,
+    Churn VARCHAR(5)
+);
+```
+
+4. Import `Dataset/Cleaned/telco_churn_cleaned.csv` into the `customers` table using MySQL Workbench's Table Data Import Wizard. Map the CSV columns to the corresponding table columns and preserve blank `TotalCharges` values as `NULL`.
+5. Execute the five SQL scripts in the `SQL` folder.
+
+The scripts analyze overall churn and churn patterns by contract type, payment method, internet service, and customer tenure.
+
+### 7. Open the Power BI Dashboard
 
 Open `PowerBI/Customer_Churn_Dashboard.pbip` using Power BI Desktop.
 

@@ -4,6 +4,7 @@
 ### 1. Overall Customer Churn
 - Total customers analyzed: 7,043
 - Churned customers: 1,869
+- Retained customers: 5,174
 - Overall churn rate: 26.54%
 
 **Insight:** Approximately one in four customers discontinued their service.
@@ -22,17 +23,17 @@
 ### 3. Payment Method
 - Electronic check: 45.29% churn
 
-**Insight:** Electronic check customers have a higher churn rate.
+**Insight:** Electronic check customers have the highest observed churn rate among payment methods.
 
 **Recommendation:** Review the billing experience and encourage convenient payment options.
 
 ### 4. Customer Tenure
-- 0–12 months: 47.44% churn
-- 13–24 months: 28.71% churn
-- 25–48 months: 20.39% churn
+- 0-12 months: 47.44% churn
+- 13-24 months: 28.71% churn
+- 25-48 months: 20.39% churn
 - 49+ months: 9.51% churn
 
-**Insight:** Newer customers have a higher churn rate.
+**Insight:** Newer customers have higher observed churn rates.
 
 **Recommendation:** Strengthen onboarding and customer engagement during the first year.
 
@@ -40,11 +41,15 @@
 - Without Online Security: 41.77% churn
 - With Online Security: 14.61% churn
 
+**Insight:** Customers without Online Security have higher observed churn.
+
 **Recommendation:** Review service adoption and offer relevant security packages.
 
 ### 6. Tech Support
 - Without Tech Support: 41.64% churn
 - With Tech Support: 15.17% churn
+
+**Insight:** Customers without Tech Support have higher observed churn.
 
 **Recommendation:** Improve awareness and accessibility of technical support.
 
@@ -57,27 +62,35 @@
 
 **Recommendation:** Review pricing and perceived service value.
 
-Note: The combined monthly charges are a proxy, not confirmed lost revenue or a forecast.
+**Note:** The combined monthly charges are a proxy, not confirmed lost revenue, annualized revenue loss, or a forecast.
 
-### 8. Customer Segmentation Using K-Means
-- Recent Low-Spending: 35,690
-- High-Spending One-Time: 27,856
-- Inactive Low-Spending: 27,010
-- Repeat High-Value: 2,801
+### 8. Statistical Analysis
+Chi-square tests identified statistically significant associations between churn and contract type, payment method, and internet service.
 
-**Recommendation:** Encourage repeat purchases, re-engage inactive customers and retain high-value customers.
+Welch's t-tests identified statistically significant differences in tenure and monthly charges between churned and retained customers.
 
-### 9. Statistical Analysis
-Chi-square tests identified significant associations between churn and contract type, payment method and internet service. Welch's t-tests identified significant differences in tenure and monthly charges between churned and retained customers. All reported tests remained significant after the Bonferroni adjustment.
+All five tests remained significant after Bonferroni correction.
+
+### 9. Machine Learning Model Evaluation
+Two classification models were evaluated:
+
+- Logistic Regression: Accuracy 73.81%, Precision 50.43%, Recall 78.34%, F1-score 61.36%.
+- Random Forest: Accuracy 76.58%, Precision 55.21%, Recall 62.30%, F1-score 58.54%.
+
+**Insight:** Logistic Regression achieved higher recall and F1-score, while Random Forest achieved higher accuracy and precision.
+
+**Recommendation:** Consider Logistic Regression when identifying a larger proportion of customers likely to churn is the priority. Model selection should depend on business costs and evaluation requirements.
 
 ### 10. Overall Business Recommendations
-1. Improve retention during the first year.
+1. Improve customer retention during the first year.
 2. Encourage suitable long-term contracts.
-3. Review electronic-check billing experience.
+3. Review the electronic-check billing experience.
 4. Investigate fiber optic customer satisfaction.
 5. Improve awareness and adoption of Online Security and Tech Support.
 6. Review pricing and perceived customer value.
-7. Use customer segmentation to support targeted engagement.
+7. Use churn analysis and predictive model outputs to support targeted retention strategies.
 
-### Analysis Limitation
-These findings describe patterns and statistical associations in the dataset. They do not establish causation or guarantee that the recommended actions will reduce churn.
+### Analysis Limitations
+These findings describe patterns and statistical associations in the dataset. They do not establish causation or guarantee that recommended actions will reduce churn.
+
+Model performance is based on a held-out test dataset and does not guarantee performance on future customers. The combined monthly charges of churned accounts are a descriptive proxy, not confirmed lost revenue or a forecast.
