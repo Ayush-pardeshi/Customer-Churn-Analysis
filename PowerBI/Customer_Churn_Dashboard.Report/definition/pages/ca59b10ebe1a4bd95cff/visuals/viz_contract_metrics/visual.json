@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "viz_contract_metrics",
+  "position": {
+    "x": 1150,
+    "y": 330,
+    "z": 20,
+    "height": 270,
+    "width": 740,
+    "tabOrder": 20
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telco_churn_cleaned"
+                    }
+                  },
+                  "Property": "Contract"
+                }
+              },
+              "queryRef": "telco_churn_cleaned.Contract",
+              "nativeQueryRef": "Contract",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telco_churn_cleaned"
+                    }
+                  },
+                  "Property": "Total Customers"
+                }
+              },
+              "queryRef": "telco_churn_cleaned.Total Customers",
+              "nativeQueryRef": "Total Customers",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telco_churn_cleaned"
+                    }
+                  },
+                  "Property": "Churned Customers"
+                }
+              },
+              "queryRef": "telco_churn_cleaned.Churned Customers",
+              "nativeQueryRef": "Churned Customers",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telco_churn_cleaned"
+                    }
+                  },
+                  "Property": "Churn Rate"
+                }
+              },
+              "queryRef": "telco_churn_cleaned.Churn Rate",
+              "nativeQueryRef": "Churn Rate",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,29 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Power BI local files and cache
+**/.pbi/
+
+# Power BI backup
+PowerBI_Backup_20261214/
+
+# Generated model binaries
+Models/*.joblib
+
+# Temporary sync helper
+sync_powerbi.py

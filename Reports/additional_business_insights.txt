@@ -1,0 +1,37 @@
+CUSTOMER CHURN - ADDITIONAL BUSINESS INSIGHTS
+==========================================================
+Dataset rows analyzed: 7,043
+
+1. CHURN BY TENURE GROUP
+----------------------------------------------------------
+Tenure_Group  Customers  Churned_Customers  Churn_Rate_Percent
+ 0-12 months       2186               1037               47.44
+13-24 months       1024                294               28.71
+25-48 months       1594                325               20.39
+  49+ months       2239                213                9.51
+
+2. CHURN BY ONLINE SECURITY
+----------------------------------------------------------
+    Online_Security  Customers  Churned_Customers  Churn_Rate_Percent
+                 No       3498               1461               41.77
+                Yes       2019                295               14.61
+No internet service       1526                113                7.40
+
+3. CHURN BY TECH SUPPORT
+----------------------------------------------------------
+       Tech_Support  Customers  Churned_Customers  Churn_Rate_Percent
+                 No       3473               1446               41.64
+                Yes       2044                310               15.17
+No internet service       1526                113                7.40
+
+4. MONTHLY CHARGES ASSOCIATED WITH CHURNED CUSTOMERS
+----------------------------------------------------------
+Churned customers: 1,869
+Sum of their recorded monthly charges: $139,130.85
+Average monthly charges - churned: $74.44
+Average monthly charges - retained: $61.27
+
+Interpretation note:
+The sum above is a monthly-charges proxy for accounts labelled as churned.
+It is NOT confirmed lost revenue, annualized revenue loss, or a forecast.
+These are descriptive associations and do not establish causation.

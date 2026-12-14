@@ -1,0 +1,63 @@
+CUSTOMER CHURN ANALYSIS - SQL FINDINGS
+======================================
+
+Dataset: IBM Telco Customer Churn
+Total Customers: 7,043
+
+1. OVERALL CHURN
+----------------
+Total Customers: 7,043
+Retained Customers: 5,174
+Churned Customers: 1,869
+Overall Churn Rate: 26.54%
+
+2. CHURN BY CONTRACT
+--------------------
+Month-to-month: 42.71%
+One year: 11.27%
+Two year: 2.83%
+
+Observation:
+Month-to-month customers have the highest observed churn rate.
+
+3. CHURN BY PAYMENT METHOD
+--------------------------
+Electronic check: 45.29%
+Mailed check: 19.11%
+Bank transfer (automatic): 16.71%
+Credit card (automatic): 15.24%
+
+Observation:
+Electronic check users have the highest observed churn rate.
+
+4. CHURN BY INTERNET SERVICE
+----------------------------
+Fiber optic: 41.89%
+DSL: 18.96%
+No internet service: 7.40%
+
+Observation:
+Fiber optic customers have the highest observed churn rate.
+
+5. CHURN BY TENURE
+------------------
+0-12 months: 47.44%
+13-24 months: 28.71%
+25-48 months: 20.39%
+49+ months: 9.51%
+
+Observation:
+Customers with shorter tenure have higher observed churn rates.
+
+6. KEY BUSINESS INSIGHTS
+------------------------
+- Overall customer churn is 26.54%.
+- Month-to-month customers are a high-churn segment.
+- Electronic check users show higher observed churn.
+- Fiber optic customers show higher observed churn.
+- Customers in their first 12 months have the highest churn rate.
+- Longer-tenure customers show lower observed churn rates.
+
+NOTE:
+These results describe associations in the dataset.
+They do not establish that any particular factor causes churn.

@@ -1,0 +1,47 @@
+
+CUSTOMER CHURN ANALYSIS - EDA FINDINGS
+======================================
+
+Dataset:
+IBM Telco Customer Churn
+Total Customers: 7,043
+
+1. OVERALL CHURN
+Churned Customers: 1,869
+Retained Customers: 5,174
+Overall Churn Rate: 26.54%
+
+2. CONTRACT ANALYSIS
+Month-to-month: 42.71%
+One year: 11.27%
+Two year: 2.83%
+
+3. PAYMENT METHOD ANALYSIS
+Electronic check: 45.29%
+Mailed check: 19.11%
+Bank transfer (automatic): 16.71%
+Credit card (automatic): 15.24%
+
+4. INTERNET SERVICE ANALYSIS
+Fiber optic: 41.89%
+DSL: 18.96%
+No internet service: 7.40%
+
+5. CUSTOMER TENURE
+Average tenure - Retained: 37.57 months
+Average tenure - Churned: 17.98 months
+
+6. MONTHLY CHARGES
+Average monthly charges - Retained: 61.27
+Average monthly charges - Churned: 74.44
+
+7. BUSINESS OBSERVATIONS
+- Month-to-month customers have the highest churn rate.
+- Electronic check users have the highest observed churn rate.
+- Fiber optic customers have higher observed churn.
+- Churned customers have shorter average tenure.
+- Churned customers have higher average monthly charges.
+
+IMPORTANT:
+These findings show associations, not proven causal relationships.
+Further statistical analysis is required.

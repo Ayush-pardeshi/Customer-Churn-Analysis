@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "kpi_churn_rate",
+  "position": {
+    "x": 780,
+    "y": 105,
+    "z": 3,
+    "height": 100,
+    "width": 355,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telco_churn_cleaned"
+                    }
+                  },
+                  "Property": "Churn Rate"
+                }
+              },
+              "queryRef": "telco_churn_cleaned.Churn Rate",
+              "nativeQueryRef": "Churn Rate",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

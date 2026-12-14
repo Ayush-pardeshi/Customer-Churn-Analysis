@@ -1,0 +1,58 @@
+=================================================================
+CUSTOMER CHURN - STATISTICAL ANALYSIS
+=================================================================
+
+Standard significance level: 0.05
+Bonferroni-adjusted level: 0.010
+
+
+1. CHI-SQUARE TESTS
+-----------------------------------------------------------------
+
+Variable: Contract
+Chi-square statistic: 1184.5966
+Degrees of freedom: 2
+P-value: 0.00000000
+Result: Statistically significant after Bonferroni correction.
+
+Variable: PaymentMethod
+Chi-square statistic: 648.1423
+Degrees of freedom: 3
+P-value: 0.00000000
+Result: Statistically significant after Bonferroni correction.
+
+Variable: InternetService
+Chi-square statistic: 732.3096
+Degrees of freedom: 2
+P-value: 0.00000000
+Result: Statistically significant after Bonferroni correction.
+
+
+2. WELCH'S T-TESTS
+-----------------------------------------------------------------
+
+Variable: tenure
+Churned customer mean: 17.98
+Retained customer mean: 37.57
+T-statistic: -34.8238
+P-value: 0.00000000
+Result: Statistically significant after Bonferroni correction.
+
+Variable: MonthlyCharges
+Churned customer mean: 74.44
+Retained customer mean: 61.27
+T-statistic: 18.4075
+P-value: 0.00000000
+Result: Statistically significant after Bonferroni correction.
+
+
+3. INTERPRETATION
+-----------------------------------------------------------------
+A p-value below the selected threshold indicates statistical evidence
+of an association or difference in this dataset.
+Statistical significance does not establish causation.
+Welch's t-test compares group means and does not prove why they differ.
+
+=================================================================
+STATISTICAL ANALYSIS COMPLETED
+=================================================================

@@ -1,0 +1,246 @@
+table telco_churn_cleaned
+	lineageTag: 64a830fd-d952-44ea-8d64-6bac2a8c3ef3
+
+	measure 'Total Customers' = COUNTROWS(telco_churn_cleaned)
+		formatString: #,0
+		displayFolder: Measures
+		lineageTag: 96ea771e-86b7-4fe7-b89c-a3719d9f3559
+
+	measure 'Churned Customers' = CALCULATE(COUNTROWS(telco_churn_cleaned), telco_churn_cleaned[Churn] = "Yes")
+		formatString: #,0
+		displayFolder: Measures
+		lineageTag: abe22579-d061-4cef-80b3-a049ea559102
+
+	measure 'Retained Customers' = CALCULATE(COUNTROWS(telco_churn_cleaned), telco_churn_cleaned[Churn] = "No")
+		formatString: #,0
+		displayFolder: Measures
+		lineageTag: 838b313e-6afc-478c-a90d-b86e57e13046
+
+	measure 'Churn Rate' = DIVIDE([Churned Customers], [Total Customers], 0)
+		formatString: 0.00%
+		displayFolder: Measures
+		lineageTag: 021020c6-5bb8-465c-9763-de5ad9746248
+
+	measure 'Retention Rate' = DIVIDE([Retained Customers], [Total Customers], 0)
+		formatString: 0.00%
+		displayFolder: Measures
+		lineageTag: ce0e80d7-89b9-43cc-a02e-a6232a68c156
+
+	measure 'Average Monthly Charges' = AVERAGE(telco_churn_cleaned[MonthlyCharges])
+		formatString: $#,0.00
+		displayFolder: Measures
+		lineageTag: b01d8c51-856e-4303-b29b-af52a6282e9c
+
+	measure 'Average Tenure' = AVERAGE(telco_churn_cleaned[tenure])
+		formatString: 0.0 "months"
+		displayFolder: Measures
+		lineageTag: 73c88f61-5d3c-4359-b663-301e62978e01
+
+	measure 'Churned Monthly Charges' = CALCULATE(SUM(telco_churn_cleaned[MonthlyCharges]), telco_churn_cleaned[Churn] = "Yes")
+		formatString: $#,0.00
+		displayFolder: Measures
+		lineageTag: dd20d4a8-c8c3-47d4-a4ee-81f1536b338d
+
+	measure 'Average Charges - Churned' = CALCULATE(AVERAGE(telco_churn_cleaned[MonthlyCharges]), telco_churn_cleaned[Churn] = "Yes")
+		formatString: $#,0.00
+		displayFolder: Measures
+		lineageTag: e05f1af2-94de-4079-8491-624bf23436aa
+
+	measure 'Average Charges - Retained' = CALCULATE(AVERAGE(telco_churn_cleaned[MonthlyCharges]), telco_churn_cleaned[Churn] = "No")
+		formatString: $#,0.00
+		displayFolder: Measures
+		lineageTag: f9482de0-5d9f-4e71-aa4e-139c72fbd6fa
+
+	measure 'Monthly Charges Difference' = [Average Charges - Churned] - [Average Charges - Retained]
+		formatString: $#,0.00
+		displayFolder: Measures
+		lineageTag: af6df0c2-a8a2-4707-867b-de1e8d6733b3
+
+	column customerID
+		dataType: string
+		lineageTag: bce7a8bc-6709-4daa-bf5e-c5991b472992
+		summarizeBy: none
+		sourceColumn: customerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 18e1a9d0-fa06-4798-9ee4-f4c9d2f75df9
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column SeniorCitizen
+		dataType: int64
+		formatString: 0
+		lineageTag: 62e5f5bf-ff30-4806-9b45-ebb96be29979
+		summarizeBy: sum
+		sourceColumn: SeniorCitizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Partner
+		dataType: string
+		lineageTag: 6178c0ad-750a-4ae6-b5c0-bd0836e0d19d
+		summarizeBy: none
+		sourceColumn: Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dependents
+		dataType: string
+		lineageTag: 242a258c-48c3-4bf4-b999-0892bb8ab02d
+		summarizeBy: none
+		sourceColumn: Dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure
+		dataType: int64
+		formatString: 0
+		lineageTag: 69711f5a-f1aa-4831-92fb-f6280a5f0848
+		summarizeBy: sum
+		sourceColumn: tenure
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhoneService
+		dataType: string
+		lineageTag: 7765e07a-518b-4b5c-bc10-554c676fbc3a
+		summarizeBy: none
+		sourceColumn: PhoneService
+
+		annotation SummarizationSetBy = Automatic
+
+	column MultipleLines
+		dataType: string
+		lineageTag: 785461d3-520c-4c2e-96bb-4defe3cb3dad
+		summarizeBy: none
+		sourceColumn: MultipleLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column InternetService
+		dataType: string
+		lineageTag: 9ef19f5c-735f-464c-9e21-554a5dc1f04f
+		summarizeBy: none
+		sourceColumn: InternetService
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnlineSecurity
+		dataType: string
+		lineageTag: eb813cc2-c8c8-4e00-a9e8-fb46bdb1fdf5
+		summarizeBy: none
+		sourceColumn: OnlineSecurity
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnlineBackup
+		dataType: string
+		lineageTag: 5e8bd2b3-334e-4251-8c3d-e521fa636b44
+		summarizeBy: none
+		sourceColumn: OnlineBackup
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeviceProtection
+		dataType: string
+		lineageTag: 3f507851-8e31-4cc5-b6ca-0fa21424c676
+		summarizeBy: none
+		sourceColumn: DeviceProtection
+
+		annotation SummarizationSetBy = Automatic
+
+	column TechSupport
+		dataType: string
+		lineageTag: 3a5d7cdd-d819-42c6-99c6-0f89cf362c81
+		summarizeBy: none
+		sourceColumn: TechSupport
+
+		annotation SummarizationSetBy = Automatic
+
+	column StreamingTV
+		dataType: string
+		lineageTag: 66834c30-3027-4f6c-9e4a-e15a496cb322
+		summarizeBy: none
+		sourceColumn: StreamingTV
+
+		annotation SummarizationSetBy = Automatic
+
+	column StreamingMovies
+		dataType: string
+		lineageTag: 0f9b6971-9561-436d-b2f3-a5b35469c98b
+		summarizeBy: none
+		sourceColumn: StreamingMovies
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contract
+		dataType: string
+		lineageTag: e565a5d9-f879-4372-8391-7acc141dd6f3
+		summarizeBy: none
+		sourceColumn: Contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaperlessBilling
+		dataType: string
+		lineageTag: 3c2f52ad-4575-4c1f-8b0f-c2ac439c9a47
+		summarizeBy: none
+		sourceColumn: PaperlessBilling
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: e3642c65-2f85-4d6d-abaa-28bd4c80aad1
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlyCharges
+		dataType: double
+		lineageTag: ae74ef67-a276-4d6d-9ef0-ca207ee1adce
+		summarizeBy: sum
+		sourceColumn: MonthlyCharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalCharges
+		dataType: double
+		lineageTag: 17a5e233-1a5c-41c3-b978-28a317b3504b
+		summarizeBy: sum
+		sourceColumn: TotalCharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Churn
+		dataType: string
+		lineageTag: 372ec4ee-03c4-4057-9357-fef29b9e90ea
+		summarizeBy: none
+		sourceColumn: Churn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition telco_churn_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\ayush\Customer_Churn_Analysis\Dataset\Cleaned\telco_churn_cleaned.csv"),[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customerID", type text}, {"gender", type text}, {"SeniorCitizen", Int64.Type}, {"Partner", type text}, {"Dependents", type text}, {"tenure", Int64.Type}, {"PhoneService", type text}, {"MultipleLines", type text}, {"InternetService", type text}, {"OnlineSecurity", type text}, {"OnlineBackup", type text}, {"DeviceProtection", type text}, {"TechSupport", type text}, {"StreamingTV", type text}, {"StreamingMovies", type text}, {"Contract", type text}, {"PaperlessBilling", type text}, {"PaymentMethod", type text}, {"MonthlyCharges", type number}, {"TotalCharges", type number}, {"Churn", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

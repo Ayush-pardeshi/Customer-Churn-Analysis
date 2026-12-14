@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "kpi_avg_monthly_charges",
+  "position": {
+    "x": 1155,
+    "y": 105,
+    "z": 4,
+    "height": 100,
+    "width": 355,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telco_churn_cleaned"
+                    }
+                  },
+                  "Property": "Average Monthly Charges"
+                }
+              },
+              "queryRef": "telco_churn_cleaned.Average Monthly Charges",
+              "nativeQueryRef": "Average Monthly Charges",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

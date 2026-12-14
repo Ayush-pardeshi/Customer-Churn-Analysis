@@ -1,0 +1,72 @@
+======================================================================
+CUSTOMER CHURN - MODEL TRAINING AND EVALUATION
+======================================================================
+
+Total records: 7043
+Training records: 5634
+Testing records: 1409
+Train-test split: 80:20
+Random state: 42
+Stratified split: Yes
+Positive class: Churn (Yes)
+
+----------------------------------------------------------------------
+MODEL: Logistic Regression
+----------------------------------------------------------------------
+Accuracy: 0.7381
+Precision: 0.5043
+Recall: 0.7834
+F1-score: 0.6136
+
+Confusion Matrix:
+[[747 288]
+ [ 81 293]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    No Churn       0.90      0.72      0.80      1035
+       Churn       0.50      0.78      0.61       374
+
+    accuracy                           0.74      1409
+   macro avg       0.70      0.75      0.71      1409
+weighted avg       0.80      0.74      0.75      1409
+
+
+----------------------------------------------------------------------
+MODEL: Random Forest
+----------------------------------------------------------------------
+Accuracy: 0.7658
+Precision: 0.5521
+Recall: 0.6230
+F1-score: 0.5854
+
+Confusion Matrix:
+[[846 189]
+ [141 233]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    No Churn       0.86      0.82      0.84      1035
+       Churn       0.55      0.62      0.59       374
+
+    accuracy                           0.77      1409
+   macro avg       0.70      0.72      0.71      1409
+weighted avg       0.78      0.77      0.77      1409
+
+
+======================================================================
+MODEL COMPARISON
+======================================================================
+              Model  Accuracy  Precision   Recall  F1_Score
+Logistic Regression  0.738112   0.504303 0.783422  0.613613
+      Random Forest  0.765791   0.552133 0.622995  0.585427
+
+
+Evaluation note:
+Precision measures how many predicted churn cases were correct.
+Recall measures how many actual churn cases were identified.
+F1-score balances precision and recall.
+The default classification threshold is 0.50.
+Model performance does not establish causal relationships.

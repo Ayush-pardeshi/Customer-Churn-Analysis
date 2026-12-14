@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "kpi_churned_customers",
+  "position": {
+    "x": 405,
+    "y": 105,
+    "z": 2,
+    "height": 100,
+    "width": 355,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "telco_churn_cleaned"
+                    }
+                  },
+                  "Property": "Churned Customers"
+                }
+              },
+              "queryRef": "telco_churn_cleaned.Churned Customers",
+              "nativeQueryRef": "Churned Customers",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}
